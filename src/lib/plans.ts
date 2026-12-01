@@ -124,11 +124,11 @@ export function planPrice(value: string | null | undefined, billing: Billing) {
 export const SUPPORT_CHAT = 'https://t.me/scorify_support';
 
 /**
- * Online payment through Checkout.uz (Payme, Uzcard/Humo, Paynet). It is switched OFF at the owner's request: plans are paid for in
- * the Telegram chat and activated by hand. Every payment screen, price note and bot message follows this switch.
- * To turn it back on: set this to true AND the database setting `online_payments_enabled` to 'true' (create-checkout checks it), then redeploy the bot.
+ * Online payment through Checkout.uz (Payme, Uzcard/Humo, Paynet): the plan turns on by itself once paid. Visa/Mastercard (payers
+ * abroad) still go through the Telegram chat. To switch online payment off: set this to false AND the database setting
+ * `online_payments_enabled` to 'false' (create-checkout checks it), then redeploy the bot.
  */
-export const ONLINE_PAYMENTS = false;
+export const ONLINE_PAYMENTS = true;
 
 /** Telegram chat message for paying (in so'm) when online payment is off: names the plan, period, price and account ID. */
 export function telegramPayLink(value: string | null | undefined, billing: Billing, publicId?: string | null, lang: Lang = 'uz') {

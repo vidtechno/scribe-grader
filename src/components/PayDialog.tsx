@@ -26,7 +26,7 @@ function MethodLogo({ src, name }: { src: string; name: string }) {
   return <img src={src} alt={name} className="h-7 max-w-[120px] object-contain" onError={() => setFailed(true)} />;
 }
 
-/** Asks how to pay (Click, Payme, Uzcard/Humo or Paynet), creates the invoice and sends the payer to the payment page. */
+/** Asks how to pay (Payme, Uzcard/Humo or Paynet), creates the invoice and sends the payer to the payment page. */
 export function PayDialog({ open, onOpenChange, plan, billing, amountUzs, testMode }: {
   open: boolean; onOpenChange: (open: boolean) => void; plan: string; billing: Billing; amountUzs: number; testMode: boolean;
 }) {

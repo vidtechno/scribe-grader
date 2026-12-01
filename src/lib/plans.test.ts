@@ -119,10 +119,10 @@ describe('unified subscription entitlements', () => {
   });
 });
 
-describe('paying through the Telegram chat while online payment is off', () => {
-  it('is switched off, and the chat message names the plan, period, price and account', async () => {
+describe('paying through the Telegram chat', () => {
+  it('online payment is on, and the chat message names the plan, period, price and account', async () => {
     const { ONLINE_PAYMENTS, telegramPayLink, SUPPORT_CHAT } = await import('./plans');
-    expect(ONLINE_PAYMENTS).toBe(false);
+    expect(ONLINE_PAYMENTS).toBe(true);
     const url = telegramPayLink('go', 'quarter', '312700', 'uz');
     expect(url.startsWith(`${SUPPORT_CHAT}?text=`)).toBe(true);
     const text = decodeURIComponent(url.split('?text=')[1]);

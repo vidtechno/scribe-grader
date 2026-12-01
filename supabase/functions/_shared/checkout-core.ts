@@ -3,9 +3,9 @@
 export const CHECKOUT_BASE = "https://checkout.uz/api/v1";
 export const PERIOD_DAYS: Record<number, number> = { 1: 30, 3: 90, 6: 180 };
 export const PLAN_NAME: Record<string, string> = { go: "Learn", plus: "IELTS" };
-// click and payme have their own direct links; uzcard (Uzcard/Humo) and paynet open the hosted Checkout page, where the payer picks them.
+// click, payme and paynet have their own direct links; uzcard (Uzcard/Humo card entry) opens the hosted Checkout page.
 export type CheckoutMethod = "click" | "payme" | "uzcard" | "paynet";
-export const DIRECT_METHODS: readonly string[] = ["click", "payme"];
+export const DIRECT_METHODS: readonly string[] = ["click", "payme", "paynet"];
 
 export const isPeriod = (v: unknown): v is 1 | 3 | 6 => v === 1 || v === 3 || v === 6;
 export const isPaidPlan = (v: unknown): v is "go" | "plus" => v === "go" || v === "plus";

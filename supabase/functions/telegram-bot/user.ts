@@ -559,11 +559,11 @@ export async function showPlan(ctx: Ctx) {
       "🎉 <b>Oldindan to'lasangiz chegirma:</b> 3 oy −5%, 6 oy −10%",
       hint("Learn: 282 150 / 534 600 so'm · IELTS: 424 650 / 804 600 so'm (limitlar har 30 kunda yangilanadi)"),
     ].join("\n")),
-    hint("💳 To'lash va tarifni yoqish uchun pastdagi tugma orqali menga yozing: to'lovni qabul qilib, tarifni o'zimiz yoqamiz. Tarif yoqilgach shu yerga xabar keladi."),
+    hint("💳 To'lov Payme, Uzcard/Humo yoki Paynet orqali, saytning o'zida. To'lagach tarif avtomatik yoqiladi va shu yerga xabar keladi. Visa/Mastercard (chet eldan) bilan to'lash uchun pastdagi tugma orqali menga yozing: buni qo'lda rasmiylashtiramiz."),
   ].join("\n");
   await reply(ctx, text, [
-    [link("💳 Telegram orqali to'lash", "https://t.me/scorify_support?text=" + encodeURIComponent("Salom! Men tarif sotib olmoqchiman."))],
-    [app("📋 Tariflar", "/dashboard?pricing=1")],
+    [app("💳 Tarifni sotib olish", "/dashboard?pricing=1")],
+    [link("💳 Visa / Mastercard (Telegram)", "https://t.me/scorify_support?text=" + encodeURIComponent("Salom! Men Visa/Mastercard orqali tarif sotib olmoqchiman."))],
     [cb("⬅️ Kabinet", "u:cab")],
   ]);
 }
